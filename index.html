@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mosaic Digital | Création numérique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0a0a0a;
+            --secondary-color: #1a1a1a;
+            --accent-color: #ff3d00;
+            --text-color: #f5f5f5;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Inter', 'Helvetica Neue', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* LAYOUT COMPONENTS */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-accent {
+            color: var(--accent-color);
+            margin-left: 4px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.5s;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: #aaa;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.8s;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            font-weight: 600;
+            border-radius: 30px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 1.1s;
+        }
+
+        .hero-cta:hover {
+            background-color: transparent;
+            outline: 2px solid var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--secondary-color), transparent);
+            opacity: 0.7;
+        }
+
+        /* ABOUT SECTION */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            background-color: var(--secondary-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            padding: 30px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-description {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .service-btn {
+            padding: 10px 20px;
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--accent-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            align-self: flex-start;
+        }
+
+        .service-btn:hover {
+            background-color: var(--accent-color);
+        }
+
+        /* PORTFOLIO SECTION */
+        .portfolio {
+            background-color: var(--secondary-color);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-title {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .portfolio-category {
+            color: var(--accent-color);
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-title,
+        .portfolio-item:hover .portfolio-category {
+            transform: translateY(0);
+        }
+
+        /* CONTACT SECTION */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-input {
+            padding: 15px;
+            background-color: var(--secondary-color);
+            border: none;
+            border-radius: 5px;
+            color: var(--text-color);
+            font-family: inherit;
+        }
+
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 15px;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: transparent;
+            outline: 2px solid var(--accent-color);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--secondary-color);
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* MODAL STYLES */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--primary-color);
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 10px;
+            padding: 40px;
+            position: relative;
+            transform: translateY(50px);
+            transition: transform 0.5s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .modal-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .modal-body {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .modal-features {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+
+        .modal-features li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .modal-features li:before {
+            content: "✓";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+        }
+
+        .modal-image {
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: auto;
+        }
+
+        .modal-details {
+            margin-bottom: 20px;
+        }
+
+        .modal-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background-color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .modal-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .modal-link:hover {
+            background-color: transparent;
+            outline: 2px solid var(--accent-color);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+                z-index: 1001;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--secondary-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                z-index: 1000;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-item {
+                margin: 15px 0;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .portfolio-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Mosaic<span class="logo-accent">Digital</span></a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link">Accueil</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">À propos</a></li>
+                <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1 class="hero-title">Création digitale<br>d'exception</h1>
+            <p class="hero-subtitle">Nous transformons vos idées en expériences digitales mémorables</p>
+            <a href="#services" class="hero-cta">Découvrir nos services</a>
+        </div>
+        <div class="hero-bg"></div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">À propos</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Mosaic Digital est un studio créatif spécialisé dans la conception de sites web sur mesure, le design graphique et la stratégie de marque.</p>
+                    <p>Notre approche allie expertise technique et sens artistique pour créer des expériences digitales qui marquent les esprits et engagent votre audience.</p>
+                    <p>Chaque projet est une nouvelle opportunité de repousser les limites de la création et d'établir des connexions authentiques entre les marques et leurs publics.</p>
+                    <p>Fondé en 2015, notre studio réunit une équipe de passionnés qui mettent leur expertise au service de votre réussite.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Espace de travail Mosaic Digital">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <h2 class="section-title">Nos services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="service-title">Développement Web</h3>
+                    <p class="service-description">Sites vitrines, e-commerce et applications web sur mesure, optimisés pour les performances et le référencement.</p>
+                    <button class="service-btn" data-modal="modal-web">En savoir plus</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3 class="service-title">Design UI/UX</h3>
+                    <p class="service-description">Interfaces utilisateur intuitives et expériences digitales engageantes qui convertissent vos visiteurs en clients.</p>
+                    <button class="service-btn" data-modal="modal-uiux">En savoir plus</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="service-title">Identité Visuelle</h3>
+                    <p class="service-description">Logos, chartes graphiques et guidelines qui reflètent l'essence de votre marque et vous distinguent de la concurrence.</p>
+                    <button class="service-btn" data-modal="modal-branding">En savoir plus</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="service-title">Applications Mobiles</h3>
+                    <p class="service-description">Applications iOS et Android natives et hybrides, conçues pour offrir une expérience utilisateur exceptionnelle.</p>
+                    <button class="service-btn" data-modal="modal-mobile">En savoir plus</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 class="service-title">Stratégie Digitale</h3>
+                    <p class="service-description">Audit, plan d'action et accompagnement pour maximiser votre présence en ligne et atteindre vos objectifs business.</p>
+                    <button class="service-btn" data-modal="modal-strategy">En savoir plus</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 class="service-title">Production de Contenu</h3>
+                    <p class="service-description">Photographie, vidéos et contenus engageants qui racontent votre histoire et captivent votre audience.</p>
+                    <button class="service-btn" data-modal="modal-content">En savoir plus</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Portfolio</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-modal="modal-project-1">
+                    <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Projet 1" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Site E-commerce Luxe</h3>
+                        <p class="portfolio-category">Design & Développement</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-modal="modal-project-2">
+                    <img src="https://images.unsplash.com/photo-1523726491678-bf852e717f6a?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Projet 2" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Identité Visuelle</h3>
+                        <p class="portfolio-category">Branding</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-modal="modal-project-3">
+                    <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Projet 3" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Application Mobile</h3>
+                        <p class="portfolio-category">UI/UX Design</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-modal="modal-project-4">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Projet 4" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Campagne Social Media</h3>
+                        <p class="portfolio-category">Stratégie digitale</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-modal="modal-project-5">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Projet 5" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Refonte Site Corporate</h3>
+                        <p class="portfolio-category">Design & Développement</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-modal="modal-project-6">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80" alt="Projet 6" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3 class="portfolio-title">Photographie Produit</h3>
+                        <p class="portfolio-category">Contenu visuel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Adresse</h3>
+                            <p>Ouagadougou, Burkina Faso</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>contact.mosaicdigital@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Téléphone</h3>
+                            <p>+226 67 22 28 63</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Horaires</h3>
+                            <p>Lun-Ven: 9h-18h</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nom</label>
+                        <input type="text" id="name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service</label>
+                        <select id="service" class="form-input">
+                            <option value="">Sélectionnez un service</option>
+                            <option value="web">Développement Web</option>
+                            <option value="design">Design UI/UX</option>
+                            <option value="branding">Identité Visuelle</option>
+                            <option value="mobile">Applications Mobiles</option>
+                            <option value="strategy">Stratégie Digitale</option>
+                            <option value="content">Production de Contenu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-input" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="logo">Mosaic<span class="logo-accent">Digital</span></a>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Mosaic Digital. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Modals -->
+    <div class="modal" id="modal-web">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Développement Web</h2>
+            <p class="modal-subtitle">Des sites web performants, sécurisés et optimisés pour le référencement</p>
+            <div class="modal-body">
+                <div>
+                    <p>Nous créons des sites web sur mesure qui allient esthétique, fonctionnalité et performance. Chaque projet est développé avec les technologies les plus récentes pour garantir rapidité, sécurité et évolutivité.</p>
+                    <h3>Nos solutions incluent :</h3>
+                    <ul class="modal-features">
+                        <li>Sites vitrines et corporate</li>
+                        <li>Plateformes e-commerce</li>
+                        <li>Applications web complexes</li>
+                        <li>Intégration de CMS (WordPress, Shopify)</li>
+                        <li>Développements sur mesure</li>
+                        <li>Optimisation SEO technique</li>
+                        <li>Maintenance et évolutions</li>
+                    </ul>
+                </div>
+                <div class="modal-image">
+                    <img src="https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Développement Web">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-uiux">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Design UI/UX</h2>
+            <p class="modal-subtitle">Des interfaces intuitives et des expériences utilisateur mémorables</p>
+            <div class="modal-body">
+                <div>
+                    <p>Notre processus de design combine recherche utilisateur, tests d'utilisabilité et principes esthétiques pour créer des interfaces qui non seulement plaisent à l'œil mais facilitent également la navigation et conversion.</p>
+                    <h3>Notre approche :</h3>
+                    <ul class="modal-features">
+                        <li>Audit ergonomique et concurrentiel</li>
+                        <li>User research et personae</li>
+                        <li>Architecture de l'information</li>
+                        <li>Wireframes et prototypes interactifs</li>
+                        <li>Design d'interface moderne et responsive</li>
+                        <li>Tests utilisateurs itératifs</li>
+                        <li>Design system et guidelines</li>
+                    </ul>
+                </div>
+                <div class="modal-image">
+                    <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Design UI/UX">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-branding">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Identité Visuelle</h2>
+            <p class="modal-subtitle">Une identité de marque forte et cohérente qui vous distingue</p>
+            <div class="modal-body">
+                <div>
+                    <p>Nous développons des identités visuelles complètes qui capturent l'essence de votre marque et communiquent efficacement vos valeurs auprès de votre public cible.</p>
+                    <h3>Notre processus créatif :</h3>
+                    <ul class="modal-features">
+                        <li>Ateliers de découverte de marque</li>
+                        <li>Recherche concurrentielle et tendances</li>
+                        <li>Développement de concepts créatifs</li>
+                        <li>Création de logo et systèmes d'identité</li>
+                        <li>Charte graphique complète</li>
+                        <li>Design de supports print et digitaux</li>
+                        <li>Guidelines d'utilisation de la marque</li>
+                    </ul>
+                </div>
+                <div class="modal-image">
+                    <img src="https://images.unsplash.com/photo-1523726491678-bf852e717f6a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Identité Visuelle">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-mobile">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Applications Mobiles</h2>
+            <p class="modal-subtitle">Des applications natives et cross-platform performantes</p>
+            <div class="modal-body">
+                <div>
+                    <p>Nous concevons et développons des applications mobiles qui offrent une expérience utilisateur exceptionnelle, que ce soit sur iOS, Android ou en solution cross-platform.</p>
+                    <h3>Nos expertises :</h3>
+                    <ul class="modal-features">
+                        <li>Applications natives iOS et Android</li>
+                        <li>Applications cross-platform (React Native, Flutter)</li>
+                        <li>Conception centrée utilisateur mobile</li>
+                        <li>Intégration d'APIs et services backend</li>
+                        <li>Optimisation des performances</li>
+                        <li>Publication sur les stores d'applications</li>
+                        <li>Maintenance et mises à jour</li>
+                    </ul>
+                </div>
+                <div class="modal-image">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Applications Mobiles">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-strategy">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Stratégie Digitale</h2>
+            <p class="modal-subtitle">Une feuille de route claire pour réussir votre transformation digitale</p>
+            <div class="modal-body">
+                <div>
+                    <p>Nous vous accompagnons dans la définition et la mise en œuvre de votre stratégie digitale pour maximiser votre présence en ligne et atteindre vos objectifs business.</p>
+                    <h3>Notre méthodologie :</h3>
+                    <ul class="modal-features">
+                        <li>Audit digital complet</li>
+                        <li>Analyse concurrentielle</li>
+                        <li>Définition d'objectifs SMART</li>
+                        <li>Stratégie de contenu</li>
+                        <li>Planification des canaux digitaux</li>
+                        <li>Stratégie SEO et SEM</li>
+                        <li>KPI et tableaux de bord de suivi</li>
+                    </ul>
+                </div>
+                <div class="modal-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Stratégie Digitale">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-content">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Production de Contenu</h2>
+            <p class="modal-subtitle">Des contenus engageants qui racontent votre histoire</p>
+            <div class="modal-body">
+                <div>
+                    <p>Nous produisons des contenus visuels et textuels de haute qualité qui captivent votre audience, renforcent votre image de marque et améliorent votre référencement.</p>
+                    <h3>Nos services de contenu :</h3>
+                    <ul class="modal-features">
+                        <li>Photographie professionnelle produit et corporate</li>
+                        <li>Vidéos promotionnelles et tutoriels</li>
+                        <li>Contenu rédactionnel optimisé SEO</li>
+                        <li>Création graphique pour réseaux sociaux</li>
+                        <li>Production de contenus interactifs</li>
+                        <li>Stratégie de content marketing</li>
+                        <li>Reporting et analyse de performance</li>
+                    </ul>
+                </div>
+                <div class="modal-image">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Production de Contenu">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Modals -->
+    <div class="modal" id="modal-project-1">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Site E-commerce Luxe</h2>
+            <p class="modal-subtitle">Plateforme e-commerce haut de gamme pour une marque de luxe</p>
+            <div class="modal-body">
+                <div>
+                    <div class="modal-details">
+                        <p>Nous avons conçu et développé une expérience e-commerce exceptionnelle pour une marque de luxe française. Le site allie élégance et fonctionnalité pour offrir une expérience d'achat premium.</p>
+                    </div>
+                    
+                    <h3>Technologies utilisées :</h3>
+                    <div class="modal-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Stripe</span>
+                        <span class="tech-tag">AWS</span>
+                    </div>
+                    
+                    <h3>Fonctionnalités :</h3>
+                    <ul class="modal-features">
+                        <li>Catalogues produits avec visuels haute définition</li>
+                        <li>Processus de paiement sécurisé et simplifié</li>
+                        <li>Gestionnaire de contenu personnalisé</li>
+                        <li>Recommandations produits intelligentes</li>
+                        <li>Interface administrateur complète</li>
+                        <li>Optimisation pour le référencement</li>
+                    </ul>
+                    
+                    <a href="#" class="modal-link">Voir le projet en ligne</a>
+                </div>
+                <div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Site E-commerce Luxe">
+                    </div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Détail du projet">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-project-2">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Identité Visuelle</h2>
+            <p class="modal-subtitle">Refonte complète de l'identité visuelle pour une startup tech</p>
+            <div class="modal-body">
+                <div>
+                    <div class="modal-details">
+                        <p>Nous avons développé une identité visuelle complète pour une startup technologique, incluant logo, palette de couleurs, typographie et guidelines d'utilisation.</p>
+                    </div>
+                    
+                    <h3>Éléments créés :</h3>
+                    <div class="modal-tech">
+                        <span class="tech-tag">Logo</span>
+                        <span class="tech-tag">Charte graphique</span>
+                        <span class="tech-tag">UI Kit</span>
+                        <span class="tech-tag">Brandbook</span>
+                    </div>
+                    
+                    <h3>Processus :</h3>
+                    <ul class="modal-features">
+                        <li>Ateliers de découverte de la marque</li>
+                        <li>Recherche concurrentielle et analyse de tendances</li>
+                        <li>Développement de concepts créatifs</li>
+                        <li>Création du système d'identité visuelle</li>
+                        <li>Définition des guidelines d'utilisation</li>
+                        <li>Production des assets graphiques</li>
+                    </ul>
+                    
+                    <a href="#" class="modal-link">Télécharger le cas client (PDF)</a>
+                </div>
+                <div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1523726491678-bf852e717f6a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Identité Visuelle">
+                    </div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Détail du projet">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-project-3">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Application Mobile</h2>
+            <p class="modal-subtitle">Application de fitness et bien-être avec suivi personnalisé</p>
+            <div class="modal-body">
+                <div>
+                    <div class="modal-details">
+                        <p>Développement d'une application mobile native iOS et Android offrant des programmes d'entraînement personnalisés, un suivi nutritionnel et une communauté engageante.</p>
+                    </div>
+                    
+                    <h3>Technologies utilisées :</h3>
+                    <div class="modal-tech">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">Firebase</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                    
+                    <h3>Fonctionnalités :</h3>
+                    <ul class="modal-features">
+                        <li>Programmes d'entraînement personnalisés</li>
+                        <li>Suivi des progrès et statistiques détaillées</li>
+                        <li>Conseils nutritionnels et plan de repas</li>
+                        <li>Intégration avec wearables (Apple Watch, Fitbit)</li>
+                        <li>Communauté sociale avec partage de progrès</li>
+                        <li>Notifications intelligentes et rappels</li>
+                    </ul>
+                    
+                    <div class="modal-app-links">
+                        <a href="#" class="modal-link"><i class="fab fa-apple"></i> App Store</a>
+                        <a href="#" class="modal-link"><i class="fab fa-google-play"></i> Google Play</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Application Mobile">
+                    </div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1551963831-b3b1ca40c98e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Détail du projet">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-project-4">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Campagne Social Media</h2>
+            <p class="modal-subtitle">Stratégie de contenu et campagne pour une marque de mode</p>
+            <div class="modal-body">
+                <div>
+                    <div class="modal-details">
+                        <p>Nous avons conçu et mis en œuvre une stratégie de contenu sur les réseaux sociaux pour une marque de mode émergente, multipliant son engagement et sa croissance d'audience.</p>
+                    </div>
+                    
+                    <h3>Plateformes :</h3>
+                    <div class="modal-tech">
+                        <span class="tech-tag">Instagram</span>
+                        <span class="tech-tag">TikTok</span>
+                        <span class="tech-tag">Pinterest</span>
+                        <span class="tech-tag">Facebook</span>
+                    </div>
+                    
+                    <h3>Résultats :</h3>
+                    <ul class="modal-features">
+                        <li>+215% d'engagement en 3 mois</li>
+                        <li>+12K followers organiques</li>
+                        <li>+32% de trafic vers le site e-commerce</li>
+                        <li>Augmentation de 18% du taux de conversion</li>
+                        <li>Coût par acquisition réduit de 40%</li>
+                    </ul>
+                    
+                    <h3>Stratégie :</h3>
+                    <ul class="modal-features">
+                        <li>Création de contenu viral adapté à chaque plateforme</li>
+                        <li>Stratégie d'influenceurs micro et macro</li>
+                        <li>Campagnes publicitaires ciblées</li>
+                        <li>Analyse et optimisation continues</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Campagne Social Media">
+                    </div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Détail du projet">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-project-5">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Refonte Site Corporate</h2>
+            <p class="modal-subtitle">Modernisation complète du site web d'une entreprise</p>
+            <div class="modal-body">
+                <div>
+                    <div class="modal-details">
+                        <p>Refonte complète du site corporate d'une entreprise établie, améliorant l'expérience utilisateur, les performances et le référencement tout en modernisant l'image de marque.</p>
+                    </div>
+                    
+                    <h3>Technologies utilisées :</h3>
+                    <div class="modal-tech">
+                        <span class="tech-tag">WordPress</span>
+                        <span class="tech-tag">Elementor Pro</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">SEO</span>
+                    </div>
+                    
+                    <h3>Améliorations :</h3>
+                    <ul class="modal-features">
+                        <li>Temps de chargement réduit de 68%</li>
+                        <li>Design responsive et accessible</li>
+                        <li>Augmentation de 45% du taux de conversion</li>
+                        <li>Classement amélioré sur les moteurs de recherche</li>
+                        <li>Interface administrateur simplifiée</li>
+                        <li>Intégration CRM et outils marketing</li>
+                    </ul>
+                    
+                    <a href="#" class="modal-link">Voir le site en ligne</a>
+                </div>
+                <div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Refonte Site Corporate">
+                    </div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Détail du projet">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-project-6">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Photographie Produit</h2>
+            <p class="modal-subtitle">Production de contenu visuel pour une marque de cosmétiques</p>
+            <div class="modal-body">
+                <div>
+                    <div class="modal-details">
+                        <p>Production complète de contenu visuel pour une marque de cosmétiques naturels, incluant photographie produit, mise en scène lifestyle et création de visuels pour réseaux sociaux.</p>
+                    </div>
+                    
+                    <h3>Services inclus :</h3>
+                    <div class="modal-tech">
+                        <span class="tech-tag">Photographie</span>
+                        <span class="tech-tag">Retouche</span>
+                        <span class="tech-tag">Direction artistique</span>
+                        <span class="tech-tag">Création de contenu</span>
+                    </div>
+                    
+                    <h3>Livrables :</h3>
+                    <ul class="modal-features">
+                        <li>150+ photos produits haute résolution</li>
+                        <li>30 visuels lifestyle et mode d'emploi</li>
+                        <li>15 contenus optimisés pour les réseaux sociaux</li>
+                        <li>Packshots pour site e-commerce</li>
+                        <li>Guide de style visuel pour la marque</li>
+                    </ul>
+                    
+                    <h3>Processus :</h3>
+                    <ul class="modal-features">
+                        <li>Planification créative et moodboards</li>
+                        <li>Direction artistique et styling</li>
+                        <li>Séance photo en studio et en extérieur</li>
+                        <li>Retouche et post-production</li>
+                        <li>Optimisation pour différents supports</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Photographie Produit">
+                    </div>
+                    <div class="modal-image">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Détail du projet">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        const header = document.querySelector('header');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Modal functionality
+        const modalTriggers = document.querySelectorAll('[data-modal]');
+        const modals = document.querySelectorAll('.modal');
+        const closeButtons = document.querySelectorAll('.modal-close');
+
+        // Open modal
+        modalTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const modalId = trigger.getAttribute('data-modal');
+                const modal = document.getElementById(modalId);
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close modal
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const modal = button.closest('.modal');
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Close modal when clicking outside
+        modals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modals.forEach(modal => {
+                    if (modal.classList.contains('active')) {
+                        modal.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
